@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>DLS MATCHMAKERS — Tournament Hub</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#d6ad45;--gold2:#f4d77c;--muted:#a7a7a7;--line:#34302a;--white:#f7f4ec}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#3b2c0c 0,transparent 34%),var(--bg);color:var(--white);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{border-bottom:1px solid var(--line);background:#090909eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.nav{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:950;letter-spacing:1.5px;font-size:20px}.brand span{color:var(--gold)}.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{color:#ddd;text-decoration:none;font-size:14px}.navlinks a:hover{color:var(--gold)}
+button,.btn{border:0;border-radius:9px;background:linear-gradient(135deg,var(--gold2),#b98a25);color:#15110a;font-weight:800;padding:12px 17px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}button.secondary,.btn.secondary{background:#242424;color:var(--white);border:1px solid #494235}
+main{max-width:1180px;margin:auto;padding:34px 22px 70px}.hero{padding:48px 0 35px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:3px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:14px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#bdb8ad;max-width:610px;line-height:1.7}.hero-card{border:1px solid #5b4822;border-radius:18px;padding:25px;background:linear-gradient(145deg,#211b0e,#111);box-shadow:0 20px 70px #0008}.hero-card .big{font-size:42px;font-weight:950;color:var(--gold2)}.hero-card small{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:13px}.stat b{display:block;font-size:21px;color:var(--gold2)}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 16px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tab{background:#171717;color:#ddd;border:1px solid var(--line);padding:10px 15px;border-radius:9px}.tab.active{background:#33270e;color:var(--gold2);border-color:#8e6a24}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:15px;padding:18px}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:13px;line-height:1.5}.pill{display:inline-block;border:1px solid #665022;color:var(--gold2);background:#30240d;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.meta{display:flex;gap:13px;flex-wrap:wrap;color:#b5b0a5;font-size:12px;margin:13px 0}.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}label{display:block;font-size:12px;color:#c7c0b1;margin-bottom:6px}input,select,textarea{width:100%;background:#0d0d0d;border:1px solid #494235;border-radius:9px;padding:12px;color:white;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}.field{margin-bottom:13px}.full{grid-column:1/-1}.hidden{display:none!important}.notice{padding:13px 15px;border-radius:10px;background:#2a210f;border:1px solid #6d5425;color:#e9d79e;font-size:13px;line-height:1.5;margin:12px 0}.empty{padding:35px;text-align:center;border:1px dashed #4c4434;border-radius:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--gold2);font-size:11px;text-transform:uppercase;letter-spacing:1px}.tablewrap{overflow:auto}
+footer{border-top:1px solid var(--line);padding:25px 22px;color:#8f8a80;text-align:center;font-size:12px}
+.toast{position:fixed;bottom:20px;right:20px;background:#201b10;border:1px solid var(--gold);color:var(--gold2);padding:13px 17px;border-radius:10px;z-index:10;max-width:90vw;display:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:30px}.grid{grid-template-columns:1fr 1fr}.navlinks{gap:10px}.navlinks a{font-size:12px}}
+@media(max-width:560px){.grid,.formgrid{grid-template-columns:1fr}.nav{padding:14px}.navlinks a:not(:last-child){display:none}.hero-card{padding:18px}.stats{grid-template-columns:repeat(3,1fr)}main{padding:22px 15px 55px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">DLS <span>MATCHMAKERS</span></div><nav class="navlinks"><a href="#tournaments">Tournaments</a><a href="#create">Create</a><a href="#premium">Premium</a><a href="#how">How it works</a><button onclick="showTab('create')">＋ Create tournament</button></nav></div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">THE HOME OF COMPETITIVE DLS</div><h1>PLAY. COMPETE.<br><em>BE CHAMPION.</em></h1><p>Create your own Dream League Soccer tournament, invite players, collect team entries and keep everyone in one place. Your next DLS competition starts here.</p><div class="card-actions"><button onclick="showTab('browse')">Explore tournaments</button><button class="secondary" onclick="showTab('create')">Host a tournament</button></div></div>
+ <div class="hero-card"><div class="eyebrow">MATCHDAY CENTRAL</div><div class="big">DLS 27</div><h2 style="margin:4px 0 8px">Your tournament. Your rules.</h2><small>Build a community, organise fixtures and crown your champion.</small><div class="stats"><div class="stat"><b id="statT">0</b><span>TOURNAMENTS</span></div><div class="stat"><b id="statP">0</b><span>PLAYERS</span></div><div class="stat"><b>24/7</b><span>ACCESS</span></div></div></div>
+</section>
+<section id="premium" class="card" style="border-color:#806326;background:linear-gradient(130deg,#251d0b,#111);margin-bottom:24px"><div class="eyebrow">DLS MATCHMAKERS GOLD</div><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h2 style="margin:8px 0">PREMIUM ACCESS <span style="color:var(--gold2)">COMING SOON</span></h2><p style="margin:0;color:#c8c0af">Paid upgrades are not enabled yet.</p><p style="margin:8px 0 0;color:#bdb8ad;font-size:13px">Premium is planned to unlock tournaments with up to 32 teams, additional tournament formats and a Gold member badge. Payment will be added later.</p></div><span class="pill">✦ PREMIUM SOON</span></div><p id="premiumStatus" style="font-size:12px;color:var(--gold2);margin-bottom:0">For now, everyone can create tournaments with up to 10 teams.</p></section>
+<div class="tabs"><button class="tab active" data-tab="browse" onclick="showTab('browse')">Browse tournaments</button><button class="tab" data-tab="create" onclick="showTab('create')">Create tournament</button><button class="tab" data-tab="join" onclick="showTab('join')">Join with code</button></div>
+<section id="browse">
+ <div class="section-head"><div><h2>Open tournaments</h2><p>Find a competition and register your team.</p></div><button class="secondary" onclick="loadTournaments()">↻ Refresh</button></div>
+ <div id="tournamentList" class="grid"><div class="empty">Loading tournaments…</div></div>
+</section>
+<section id="create" class="hidden">
+ <div class="section-head"><div><h2>Create a tournament</h2><p>Set up your competition in less than a minute.</p></div></div>
+ <div class="card"><form id="createForm"><div class="formgrid">
+  <div class="field"><label>Tournament name *</label><input name="name" placeholder="e.g. DLS MATCHMAKERS CUP" required maxlength="60"></div>
+  <div class="field"><label>Game version</label><select name="game"><option>DLS 27</option><option>DLS 26</option><option>Other</option></select></div>
+  <div class="field"><label>Format</label><select name="format"><option value="League">League</option><option value="Knockout">Knockout</option><option value="Group + Knockout">Group + Knockout</option><option value="Friendly">Friendly series</option></select></div>
+  <div class="field"><label>Maximum teams</label><select name="maxTeams"><option>4</option><option>8</option><option selected>10</option><option disabled>12 teams — Premium coming soon</option><option disabled>16 teams — Premium coming soon</option><option disabled>20 teams — Premium coming soon</option><option disabled>24 teams — Premium coming soon</option><option disabled>32 teams — Premium coming soon</option></select></div>
+  <div class="field"><label>Registration deadline</label><input type="date" name="deadline"></div>
+  <div class="field"><label>Organizer / host name *</label><input name="host" placeholder="Your DLS username" required maxlength="35"></div>
+  <div class="field full"><label>Description / rules</label><textarea name="description" rows="3" placeholder="Add tournament rules, match duration, points system…"></textarea></div>
+ </div><button type="submit">Create tournament</button></form><div id="createdResult"></div></div>
+</section>
+<section id="join" class="hidden">
+ <div class="section-head"><div><h2>Join a tournament</h2><p>Enter the tournament code shared by the organiser.</p></div></div>
+ <div class="card" style="max-width:600px"><form id="joinForm"><div class="field"><label>Tournament code *</label><input name="code" placeholder="e.g. DLS-7K2P9" required style="text-transform:uppercase"></div><div class="field"><label>Team / club name *</label><input name="team" placeholder="Your team name" required maxlength="40"></div><div class="field"><label>Captain / player name *</label><input name="captain" placeholder="Your DLS username" required maxlength="35"></div><button type="submit">Submit registration</button></form></div>
+</section>
+<section id="details" class="hidden">
+ <div class="section-head"><div><h2 id="detailTitle">Tournament</h2><p id="detailSubtitle"></p></div><button class="secondary" onclick="showTab('browse')">← Back</button></div>
+ <div id="detailBody"></div>
+</section>
+<section id="how" style="margin-top:55px"><div class="section-head"><div><h2>How it works</h2><p>Three simple steps to get your DLS competition running.</p></div></div><div class="grid"><div class="card"><span class="pill">01 · HOST</span><h3 style="margin-top:13px">Create a tournament</h3><p>Choose your format, number of teams and rules. The site gives you a unique join code.</p></div><div class="card"><span class="pill">02 · INVITE</span><h3 style="margin-top:13px">Share the code</h3><p>Send the code to your WhatsApp group or friends. Players use it to register their teams.</p></div><div class="card"><span class="pill">03 · COMPETE</span><h3 style="margin-top:13px">Run matchday</h3><p>View registered teams and share your tournament details with everyone.</p></div></div></section>
+<div class="notice" id="connectionNotice">Connecting to tournament database…</div>
+</main><footer>© 2026 DLS MATCHMAKERS · BUILT FOR THE DLS COMMUNITY</footer><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Add your Supabase Project URL and anon key here after creating a free project.
+   Without these values, the site runs in DEMO mode in this browser only. */
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const connected = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const db = connected ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let tournaments = [];
+const $ = s => document.querySelector(s);
+const demoKey='dls_matchmakers_demo_v1';
+function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function showTab(tab){['browse','create','join','details'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==tab));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='browse')loadTournaments();window.scrollTo({top:document.querySelector('main').offsetTop-65,behavior:'smooth'})}
+function localRead(){try{return JSON.parse(localStorage.getItem(demoKey)||'{"tournaments":[]}')}catch{return {tournaments:[]}}}
+function localWrite(data){localStorage.setItem(demoKey,JSON.stringify(data))}
+function makeCode(){return 'DLS-'+Math.random().toString(36).slice(2,7).toUpperCase()}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadTournaments(){
+ try{
+  if(db){const {data,error}=await db.from('tournaments').select('*, registrations(count)').order('created_at',{ascending:false});if(error)throw error;tournaments=data||[]}
+  else tournaments=localRead().tournaments;
+  renderTournaments();
+ }catch(e){$('#tournamentList').innerHTML='<div class="empty">Could not load tournaments. Check your database setup.</div>';toast(e.message)}
+}
+function renderTournaments(){
+ $('#statT').textContent=tournaments.length;$('#statP').textContent=tournaments.reduce((n,t)=>n+(t.registrations?.[0]?.count??(t.teams||[]).length),0);
+ if(!tournaments.length){$('#tournamentList').innerHTML='<div class="empty" style="grid-column:1/-1">No tournaments yet. Be the first to host one!</div>';return}
+ $('#tournamentList').innerHTML=tournaments.map(t=>{const count=t.registrations?.[0]?.count??(t.teams||[]).length;return `<article class="card"><span class="pill">${escapeHtml(t.game||'DLS 27')} · ${escapeHtml(t.format)}</span><h3 style="margin-top:13px">${escapeHtml(t.name)}</h3><p>${escapeHtml(t.description||'Join this tournament and compete for the title.')}</p><div class="meta"><span>👥 ${count}/${t.max_teams||t.maxTeams} teams</span><span>🏆 ${escapeHtml(t.host)}</span></div><div class="meta"><span>CODE: <b style="color:var(--gold2)">${escapeHtml(t.code)}</b></span></div><div class="card-actions"><button onclick="openDetails('${t.id}')">View tournament</button><button class="secondary" onclick="copyCode('${t.code}')">Copy code</button></div></article>`}).join('');
+}
+function copyCode(code){navigator.clipboard?.writeText(code).then(()=>toast('Tournament code copied!')).catch(()=>toast('Tournament code: '+code))}
+async function createTournament(data){
+ const maxTeams=Number(data.maxTeams);if(maxTeams>10)throw new Error('Tournaments above 10 teams will be available when Premium launches.');
+ const record={name:data.name,game:data.game,format:data.format,max_teams:maxTeams,deadline:data.deadline||null,host:data.host,description:data.description,code:makeCode()};
+ if(db){const {data:created,error}=await db.from('tournaments').insert(record).select().single();if(error)throw error;return created}
+ const store=localRead();const created={...record,id:crypto.randomUUID(),created_at:new Date().toISOString(),teams:[]};store.tournaments.unshift(created);localWrite(store);return created;
+}
+$('#createForm').addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));try{if(Number(data.maxTeams)>10)throw new Error('Premium is coming soon. For now, tournaments are limited to 10 teams.');const t=await createTournament(data);$('#createdResult').innerHTML=`<div class="notice"><b>Tournament created!</b><br>Share this code with players: <strong style="font-size:20px;color:var(--gold2)">${escapeHtml(t.code)}</strong><br><button class="secondary" style="margin-top:10px" onclick="copyCode('${t.code}')">Copy join code</button></div>`;e.target.reset();await loadTournaments()}catch(err){toast('Could not create tournament: '+err.message)}});
+async function joinTournament(code,team,captain){
+ let t;
+ if(db){const {data,error}=await db.from('tournaments').select('*').eq('code',code).single();if(error)throw new Error('Tournament code not found.');t=data;const {count,error:ce}=await db.from('registrations').select('*',{count:'exact',head:true}).eq('tournament_id',t.id);if(ce)throw ce;if(count>=t.max_teams)throw new Error('This tournament is full.');const {error:ie}=await db.from('registrations').insert({tournament_id:t.id,team_name:team,captain});if(ie)throw ie}
+ else{const store=localRead();t=store.tournaments.find(x=>x.code.toUpperCase()===code);if(!t)throw new Error('Tournament code not found in this browser.');t.teams=t.teams||[];if(t.teams.length>=Number(t.max_teams||t.maxTeams))throw new Error('This tournament is full.');if(t.teams.some(x=>x.team.toLowerCase()===team.toLowerCase()))throw new Error('That team is already registered.');t.teams.push({team,captain});localWrite(store)}
+}
+$('#joinForm').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));try{await joinTournament(d.code.trim().toUpperCase(),d.team.trim(),d.captain.trim());toast('Registration successful!');e.target.reset();await loadTournaments();showTab('browse')}catch(err){toast(err.message)}});
+async function openDetails(id){
+ let t,teams=[];
+ if(db){const {data,error}=await db.from('tournaments').select('*').eq('id',id).single();if(error){toast(error.message);return}t=data;const r=await db.from('registrations').select('team_name,captain,created_at').eq('tournament_id',id).order('created_at');if(r.error){toast(r.error.message);return}teams=r.data||[]}
+ else{t=localRead().tournaments.find(x=>x.id===id);teams=(t?.teams||[]).map(x=>({team_name:x.team,captain:x.captain}))}
+ if(!t)return;$('#detailTitle').textContent=t.name;$('#detailSubtitle').textContent=`${t.game} · ${t.format} · Hosted by ${t.host}`;
+ $('#detailBody').innerHTML=`<div class="card"><div class="meta"><span>JOIN CODE: <b style="color:var(--gold2)">${escapeHtml(t.code)}</b></span><span>MAX TEAMS: ${t.max_teams||t.maxTeams}</span><span>DEADLINE: ${t.deadline||'Not set'}</span></div><p>${escapeHtml(t.description||'No extra rules provided.')}</p><button onclick="copyCode('${t.code}')">Copy invite code</button><h3 style="margin-top:25px">Registered teams (${teams.length})</h3>${teams.length?`<div class="tablewrap"><table><thead><tr><th>#</th><th>Team</th><th>Captain</th></tr></thead><tbody>${teams.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(x.team_name)}</td><td>${escapeHtml(x.captain)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No teams registered yet.</div>'}<div class="card-actions"><button onclick="showTab('join');document.querySelector('[name=code]').value='${t.code}'">Join this tournament</button></div></div>`;
+ showTab('details');
+}
+$('#connectionNotice').innerHTML=connected?' <b>Cloud database connected.</b> Tournaments and registrations are shared online. Premium payments are currently disabled and will be added later.':'<b>Demo mode:</b> This preview stores data only in this browser. Connect Supabase to share tournaments across devices. Premium payments are disabled for now and will be added later.';
+loadTournaments();
+</script></body></html>
